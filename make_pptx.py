@@ -57,9 +57,10 @@ def shot_slide(prs, kicker, title, num, img, bullets):
           h + Inches(0.12), LIGHT, radius=0.03,
           line=RGBColor(0xD5, 0xE3, 0xFF))
     s.shapes.add_picture(img, x, Inches(2.2), width=w)
+    name = img.replace('screens/', '').rsplit('.', 1)[0]
+    prefix = 'Эскиз макета: ' if img.endswith('.png') else 'Скриншот сайта: '
     text(s, x, Inches(2.2) + h + Inches(0.2), w, Inches(0.4),
-         [('Скриншот сайта: ' + img.replace('screens/', '').replace('.jpg', ''),
-           12.5, GRAY, False, 0)], align=PP_ALIGN.CENTER)
+         [(prefix + name, 12.5, GRAY, False, 0)], align=PP_ALIGN.CENTER)
     return s
 
 
@@ -77,6 +78,7 @@ def next_num():
 
 
 _N = [0]
+_COUNTS = []
 
 
 def blank(prs):
@@ -447,6 +449,7 @@ final_slide(prs, 'Спасибо за внимание!',
              '12 разделов · 9 мероприятий · 0 ошибок в консоли',
              'Команда CodeBreakers · Хабаровск, 4–5 декабря 2026'], 12)
 prs.save('Презентация_1_Защита_проекта_CodeBreakers.pptx')
+_COUNTS.append(len(prs.slides._sldIdLst))
 
 # ======================================================================
 # 2. МЕНЕДЖЕР — 12 слайдов
@@ -588,6 +591,7 @@ final_slide(prs, 'Итог: проект собран в срок',
              'Каждый факт проверяем по первоисточнику',
              'CodeBreakers · менеджер'], 12)
 prs.save('Презентация_2_Менеджер_CodeBreakers.pptx')
+_COUNTS.append(len(prs.slides._sldIdLst))
 
 # ======================================================================
 # 3. ДИЗАЙНЕР — 12 слайдов
@@ -688,6 +692,13 @@ numbered(prs, Inches(0.7), Inches(5.1), Inches(11.9), Inches(1.35), 3,
          'Детали и правки',
          'стикер, заметки от руки, тени; проверка на телефоне → правим, что мешает')
 
+shot_slide(prs, 'СЛАЙД · ЭСКИЗ', 'Эскиз макета: до кода — макет', 0, 'screens/sketch-figma.png', [
+    'Wireframe в Figma: два фрейма — Desktop 1440 и Mobile 390',
+    'Слева — панель слоёв, справа — свойства и палитра из ТЗ',
+    'Жёлтые стикеры — комментарии дизайнера к блокам',
+    'Каждый блок согласован до верстки: шапка → герой → карточки → анкета',
+])
+
 base(prs, 'СЛАЙД · НОВОСТИ', 'Раздел новостей: дата важнее текста')
 grid4(prs, [
     ('Чип с датой', 'дата в синей «таблетке» слева — глаз цепляется первым'),
@@ -709,6 +720,7 @@ final_slide(prs, 'Итог: понятно с первого взгляда',
              'Стиль сайта и презентации — одна система',
              'CodeBreakers · дизайнер'], 12)
 prs.save('Презентация_3_Дизайнер_CodeBreakers.pptx')
+_COUNTS.append(len(prs.slides._sldIdLst))
 
 # ======================================================================
 # 4. РАЗРАБОТЧИК — 12 слайдов
@@ -821,6 +833,7 @@ final_slide(prs, 'Итог: прототип рабочий',
              'Требования ТЗ — в коде, а не на словах',
              'CodeBreakers · разработчик'], 12)
 prs.save('Презентация_4_Разработчик_CodeBreakers.pptx')
+_COUNTS.append(len(prs.slides._sldIdLst))
 
 print('Готово: 4 презентации, слайдов в каждой:',
-      'защита 18, менеджер 14, дизайнер 14, разработчик 14')
+      'защита %d, менеджер %d, дизайнер %d, разработчик %d' % tuple(_COUNTS))

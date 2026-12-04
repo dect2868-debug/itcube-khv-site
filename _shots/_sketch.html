@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Эскиз в Figma</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1440px;height:900px;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif}
+  body{display:flex;flex-direction:column;background:#1e1e1e}
+
+  /* --- верхняя панель Figma --- */
+  .topbar{height:44px;background:#2c2c2c;display:flex;align-items:center;gap:14px;padding:0 14px;color:#ccc;font-size:13px;flex:0 0 44px}
+  .fig{width:18px;height:18px}
+  .tool{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:13px;color:#bbb}
+  .tool.on{background:#0d99ff;color:#fff}
+  .file{color:#fff;font-weight:600}
+  .crumb{color:#888}
+  .share{margin-left:auto;background:#0d99ff;color:#fff;font-weight:600;font-size:12px;padding:5px 12px;border-radius:6px}
+
+  /* --- рабочая область --- */
+  .work{flex:1;display:flex;min-height:0}
+  .panel{width:220px;background:#2c2c2c;color:#bbb;font-size:12px;flex:0 0 220px;padding:10px 0}
+  .panel h4{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#777;padding:6px 14px}
+  .layer{display:flex;gap:8px;align-items:center;padding:5px 14px}
+  .layer.indent{padding-left:30px}
+  .layer.on{background:#0d99ff;color:#fff}
+  .ic{width:12px;height:12px;border:1.5px solid currentColor;border-radius:2px;flex:0 0 12px}
+  .ic.txt{border:0;position:relative;font-size:9px;font-weight:700;line-height:12px}
+  .right{width:240px;flex:0 0 240px;background:#2c2c2c;color:#bbb;font-size:12px;padding:12px 14px}
+  .right .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #3a3a3a}
+  .right .row b{color:#eee;font-weight:600}
+  .swatch{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+
+  /* --- холст --- */
+  .canvas{flex:1;background:#1e1e1e;position:relative;padding:26px 30px;overflow:hidden}
+  .frames{display:flex;gap:30px;align-items:flex-start;transform:scale(.66);transform-origin:top left}
+  .frame{position:relative;background:#fff;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+  .flabel{position:absolute;top:-22px;left:0;font-size:12px;color:#0d99ff;font-weight:600}
+  .frame.sel{outline:2px solid #0d99ff}
+  .frame.sel::after{content:'';position:absolute;inset:0;pointer-events:none}
+
+  /* --- wireframe сайта --- */
+  .w{width:860px;padding:14px 18px}
+  .bar{display:flex;align-items:center;gap:10px;border-bottom:1px solid #e3e6eb;padding-bottom:10px}
+  .logo{width:26px;height:26px;background:#c9d4e3;border-radius:6px}
+  .lt{height:9px;background:#d7dde6;border-radius:3px}
+  .nav{display:flex;gap:9px;margin-left:14px}
+  .nav i{display:block;width:52px;height:8px;background:#e3e6eb;border-radius:3px}
+  .btn{height:26px;border-radius:14px;background:#0d99ff;margin-left:auto;padding:0 16px;display:flex;align-items:center;justify-content:center}
+  .btn span{font-size:10px;color:#fff;font-weight:700}
+  .hero{margin-top:14px;background:linear-gradient(120deg,#0b3aa8,#1a56db 60%,#2b7fff);border-radius:8px;padding:16px 18px;display:flex;gap:16px}
+  .hero .col1{flex:1.2}
+  .hline{height:13px;background:rgba(255,255,255,.9);border-radius:3px;margin-bottom:8px}
+  .hline.a{width:92%}
+  .hline.b{width:70%;background:rgba(255,255,255,.55);height:9px}
+  .hline.c{width:85%;background:rgba(255,255,255,.35);height:7px}
+  .cta{display:flex;gap:8px;margin-top:12px}
+  .cta i{display:block;width:110px;height:24px;border-radius:13px;background:#fff;opacity:.92}
+  .cta i+i{background:transparent;border:1.5px solid rgba(255,255,255,.7);opacity:1}
+  .hero .col2{flex:1;background:#fff;border-radius:8px;padding:10px}
+  .ph{height:8px;background:#e3e6eb;border-radius:3px;margin-bottom:7px}
+  .ph.w60{width:60%}
+  .ph.blue{background:#0d99ff;height:20px;border-radius:11px;margin-top:9px}
+  .sec{margin-top:14px}
+  .sec .cap{font-size:9px;color:#0d99ff;font-weight:800;letter-spacing:.12em;margin-bottom:6px}
+  .sec h5{font-size:13px;color:#0b1b39;margin-bottom:9px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .card{border:1px solid #e3e6eb;border-radius:7px;padding:9px}
+  .card .ic2{width:20px;height:20px;border-radius:6px;background:#dbeafe;margin-bottom:7px}
+  .ln{height:6px;background:#e9edf3;border-radius:3px;margin-bottom:5px}
+  .ln.t{background:#cfd8e6;height:7px}
+  .filters{display:flex;gap:8px;margin-bottom:9px}
+  .fld{flex:1;height:24px;border:1px solid #d5dce7;border-radius:6px;background:#fbfdff}
+  .ev{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .ev .card .top{height:22px;background:linear-gradient(115deg,#12408f,#2b7fff);border-radius:5px;margin:-9px -9px 8px}
+  .form{display:flex;gap:12px}
+  .form .info{flex:1}
+  .form .fc{flex:1.2;border:1.5px solid #0d99ff;border-radius:8px;padding:9px;box-shadow:0 0 0 3px rgba(13,153,255,.25)}
+  .inp{height:20px;border:1px solid #d5dce7;border-radius:6px;margin-bottom:7px;background:#fbfdff}
+  .submit{height:22px;background:linear-gradient(135deg,#2f7ce0,#1a56db);border-radius:11px}
+  .foot{margin-top:14px;background:#0b1b39;border-radius:7px;height:54px;display:flex;align-items:center;padding:0 16px;gap:10px}
+  .foot .fl{width:60px;height:10px;background:rgba(255,255,255,.75);border-radius:3px}
+  .foot .fc2{width:40px;height:8px;background:rgba(255,255,255,.3);border-radius:3px}
+
+  /* мобильный фрейм */
+  .m{width:210px;padding:10px 12px}
+  .m .bar{padding-bottom:8px}
+  .m .burger{margin-left:auto;width:22px;height:22px;border:1px solid #d5dce7;border-radius:6px}
+  .m .hero{flex-direction:column;padding:12px}
+  .m .cards{grid-template-columns:1fr 1fr}
+  .m .ev{grid-template-columns:1fr}
+  .m .form{flex-direction:column}
+  .m .foot{height:40px}
+
+  /* комментарии и размеры */
+  .pin{position:absolute;width:22px;height:22px;border-radius:50% 50% 50% 4px;background:#0d99ff;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .dim{position:absolute;color:#f24822;font-size:10px;font-weight:600}
+  .dim::before,.dim::after{content:'';position:absolute;background:#f24822}
+  .measure{position:absolute;height:1px;background:#f24822;left:0;right:0}
+  .note{position:absolute;background:#fff8c5;border-radius:4px;padding:7px 9px;font-size:10.5px;line-height:1.35;color:#4b4b4b;max-width:180px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  .note b{display:block;color:#1e1e1e;margin-bottom:2px;font-size:10.5px}
+  .cursor{position:absolute;display:flex;align-items:center;gap:5px}
+  .cursor .lbl{background:#0d99ff;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px}
+  .cursor svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+  .zoom{position:absolute;right:14px;bottom:12px;background:#2c2c2c;color:#bbb;font-size:11px;padding:4px 10px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <svg class="fig" viewBox="0 0 38 57"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>
+  <div class="tool on">⬚</div><div class="tool">↗</div><div class="tool">T</div><div class="tool">✎</div>
+  <span class="file">itcube-site · эскиз</span>
+  <span class="crumb">/ Дизайн / v1 — wireframe</span>
+  <span class="share">Share</span>
+</div>
+
+<div class="work">
+  <div class="panel">
+    <h4>Страницы</h4>
+    <div class="layer on"><span class="ic"></span>Desktop / 1440</div>
+    <div class="layer"><span class="ic"></span>Mobile / 390</div>
+    <h4>Слои · Desktop</h4>
+    <div class="layer indent"><span class="ic"></span>Header</div>
+    <div class="layer indent"><span class="ic"></span>Hero-афиша</div>
+    <div class="layer indent"><span class="ic txt">T</span>Заголовок H1</div>
+    <div class="layer indent"><span class="ic"></span>Карточки событий ×4</div>
+    <div class="layer indent"><span class="ic"></span>Фильтры</div>
+    <div class="layer indent"><span class="ic txt">T</span>Анкета · 6 полей</div>
+    <div class="layer indent"><span class="ic"></span>Footer</div>
+  </div>
+
+  <div class="canvas">
+    <div class="frames">
+      <!-- ===== Desktop ===== -->
+      <div class="frame sel" style="margin-top:16px">
+        <span class="flabel">Desktop / 1440 · главная</span>
+        <div class="w">
+          <div class="bar">
+            <div class="logo"></div>
+            <div class="lt" style="width:110px"></div>
+            <div class="nav"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="btn"><span>Записаться</span></div>
+          </div>
+
+          <div class="hero">
+            <div class="col1">
+              <div class="hline a"></div>
+              <div class="hline a" style="width:78%"></div>
+              <div class="hline b" style="margin-top:12px"></div>
+              <div class="hline c"></div>
+              <div class="cta"><i></i><i></i></div>
+            </div>
+            <div class="col2">
+              <div class="ph w60"></div><div class="ph"></div><div class="ph" style="width:80%"></div>
+              <div class="ph blue"></div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="cap">ПРЕИМУЩЕСТВА</div>
+            <h5>4 карточки в ряд</h5>
+            <div class="cards">
+              <div class="card"><div class="ic2"></div><div class="ln t"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+              <div class="card"><div class="ic2"></div><div class="ln t"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+              <div class="card"><div class="ic2"></div><div class="ln t"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+              <div class="card"><div class="ic2"></div><div class="ln t"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="cap">МЕРОПРИЯТИЯ · СЕКЦИЯ #EVENTS</div>
+            <div class="filters"><div class="fld"></div><div class="fld"></div><div class="fld"></div></div>
+            <div class="ev">
+              <div class="card"><div class="top"></div><div class="ln t" style="width:85%"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div>
+              <div class="card"><div class="top"></div><div class="ln t" style="width:85%"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="cap">АНКЕТА · #REGISTER</div>
+            <div class="form">
+              <div class="info">
+                <div class="ln t" style="width:70%;height:9px"></div>
+                <div class="ln" style="margin-top:9px"></div><div class="ln" style="width:88%"></div>
+                <div class="ln" style="width:60%"></div>
+              </div>
+              <div class="fc">
+                <div class="inp"></div><div class="inp"></div><div class="inp"></div>
+                <div class="submit"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="foot">
+            <div class="fl"></div><div class="fc2"></div><div class="fc2"></div><div class="fc2"></div>
+            <div class="fc2" style="margin-left:auto;width:70px"></div>
+          </div>
+        </div>
+        <div class="pin" style="top:118px;right:-11px">1</div>
+        <div class="pin" style="top:452px;right:-11px">2</div>
+      </div>
+
+      <!-- ===== Mobile ===== -->
+      <div class="frame" style="margin-top:16px">
+        <span class="flabel">Mobile / 390 · адаптив</span>
+        <div class="m">
+          <div class="bar"><div class="logo" style="width:20px;height:20px"></div><div class="lt" style="width:70px"></div><div class="burger"></div></div>
+          <div class="hero" style="margin-top:10px">
+            <div class="hline a" style="height:10px"></div>
+            <div class="hline b"></div>
+            <div class="cta" style="margin-top:8px"><i style="width:78px;height:20px"></i><i style="width:60px;height:20px"></i></div>
+          </div>
+          <div class="sec" style="margin-top:10px">
+            <div class="cap" style="font-size:8px">ПРЕИМУЩЕСТВА</div>
+            <div class="cards"><div class="card"><div class="ic2"></div><div class="ln t"></div><div class="ln"></div></div>
+              <div class="card"><div class="ic2"></div><div class="ln t"></div><div class="ln"></div></div></div>
+          </div>
+          <div class="sec" style="margin-top:10px">
+            <div class="cap" style="font-size:8px">СОБЫТИЯ</div>
+            <div class="ev"><div class="card"><div class="top"></div><div class="ln t"></div><div class="ln" style="width:70%"></div></div></div>
+          </div>
+          <div class="sec" style="margin-top:10px">
+            <div class="cap" style="font-size:8px">АНКЕТА</div>
+            <div class="form"><div class="fc"><div class="inp"></div><div class="inp"></div><div class="submit"></div></div></div>
+          </div>
+          <div class="foot" style="margin-top:10px"><div class="fl"></div><div class="fc2"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- комментарии дизайнера -->
+    <div class="note" style="top:56px;left:772px">
+      <b>Комментарий · Андрей, дизайнер</b>
+      Первый экран = афиша хакатона: даты, кнопка записи и карточка кейса. Всё видно без скролла.
+    </div>
+    <div class="note" style="top:330px;left:772px">
+      <b>Комментарий</b>
+      Фильтры (возраст · направление · дата) стоят сразу над списком — выбор в один тап.
+    </div>
+    <div class="note" style="top:600px;left:772px">
+      <b>Анкета</b>
+      6 обязательных полей, крупные поля 56 px, состояние ошибки — янтарное.
+    </div>
+
+    <!-- размеры -->
+    <div class="dim" style="top:14px;left:36px">860 → 66 %</div>
+    <div class="measure" style="top:10px;left:36px;width:568px"></div>
+
+    <!-- курсор участника команды -->
+    <div class="cursor" style="top:252px;left:420px">
+      <svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l14 8-6 1.5L6 17z" fill="#fff" stroke="#1e1e1e"/></svg>
+      <span class="lbl">Галух · UI</span>
+    </div>
+    <div class="zoom">66 %</div>
+  </div>
+
+  <div class="right">
+    <div class="row"><span>Фрейм</span><b>Desktop / 1440</b></div>
+    <div class="row"><span>W</span><b>860</b></div>
+    <div class="row"><span>H</span><b>1560</b></div>
+    <div class="row"><span>Радиус</span><b>8</b></div>
+    <div style="height:14px"></div>
+    <h4 style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#777">Палитра ТЗ</h4>
+    <div class="row"><span><i class="swatch" style="background:#1a56db"></i>Основной</span><b>#1A56DB</b></div>
+    <div class="row"><span><i class="swatch" style="background:#38bdf8"></i>Акцент</span><b>#38BDF8</b></div>
+    <div class="row"><span><i class="swatch" style="background:#ffffff;border:1px solid #666"></i>Фон</span><b>#FFFFFF</b></div>
+    <div class="row"><span><i class="swatch" style="background:#f5f8fc;border:1px solid #666"></i>Светло-серый</span><b>#F5F8FC</b></div>
+    <div style="height:14px"></div>
+    <h4 style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#777">Сетка</h4>
+    <div class="row"><span>Колонок</span><b>12</b></div>
+    <div class="row"><span>Отступ</span><b>24</b></div>
+    <div class="row"><span>Брейкпоинты</span><b>1080 / 640</b></div>
+  </div>
+</div>
+
+</body>
+</html>
