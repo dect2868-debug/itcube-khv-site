@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЦЦОД «IT-куб» Хабаровск — запись на мероприятия</title>
+<meta name="description" content="Запись на мероприятия центра цифрового образования детей «IT-куб» в Хабаровске: хакатон «Ты в профессии ИТ», робототехника, Python, 3D-моделирование, web-разработка. Для школьников, бесплатно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231a56db'/><path d='M16 6l8 4.5v9L16 24l-8-4.5v-9L16 6z' fill='none' stroke='white' stroke-width='2'/></svg>">
+</head>
+<body>
+
+<!-- ============ ШАПКА ============ -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#top" class="logo" aria-label="ЦЦОД «IT-куб» — на главную">
+      <span class="logo__mark" aria-hidden="true">
+        <img src="assets/itcube-logo-big.png" alt="" width="46" height="48">
+      </span>
+      <span class="logo__text">
+        <strong>ЦЦОД «IT-куб»</strong>
+        <small>г. Хабаровск · ул. Морозова, 92Б</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Главное меню">
+      <a href="#about">О нас</a>
+      <a href="#events">Мероприятия</a>
+      <a href="#news">Новости</a>
+      <a href="#hack">Хакатон</a>
+      <a href="#how">Как записаться</a>
+      <a href="#contacts">Контакты</a>
+      <a href="#register" class="btn btn--primary btn--sm nav__cta">Записаться</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <span class="blob blob--1"></span>
+      <span class="blob blob--2"></span>
+      <span class="grid-lines"></span>
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <span class="pill">Хабаровск · ул. Морозова, 92Б · участие бесплатное</span>
+        <h1>Запишись на мероприятие<br><span class="accent">ЦЦОД «IT-куб»</span></h1>
+        <p class="hero__sub">
+          Хакатон «Ты в профессии ИТ», роботы, Python, web и 3D-моделирование.
+          Занятия идут в центре на ул. Морозова П.Л., 92Б (Пн–Сб, 8:00–17:00),
+          часть событий — онлайн. Анкета короткая, минуты две, можно с телефона.
+        </p>
+        <div class="hero__actions">
+          <a href="#events" class="btn btn--primary btn--lg">Посмотреть мероприятия</a>
+          <a href="#register" class="btn btn--ghost btn--lg">Записаться</a>
+        </div>
+        <ul class="hero__stats">
+          <li><strong>2020</strong><span>год основания центра</span></li>
+          <li><strong>14</strong><span>направлений</span></li>
+          <li><strong>0 ₽</strong><span>участие бесплатное</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__card">
+        <div class="poster">
+          <span class="poster__sticker">приём заявок идёт</span>
+          <p class="poster__date">4–5 декабря 2026, заявки до 2 декабря</p>
+          <h3 class="poster__title">Региональный хакатон<br>«Ты в профессии ИТ»</h3>
+          <p class="poster__place">6–8 и 9–11 классы · команда из 3 человек<br>г. Хабаровск, ул. Морозова, 92Б</p>
+          <a href="#register" class="btn btn--primary btn--block" data-signup="hack-tpit">Записаться</a>
+          <p class="poster__note">роль в команде: менеджер, дизайнер или разработчик</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ О IT-КУБЕ ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Кто мы</span>
+        <h2>О IT-кубе</h2>
+        <p>«IT-куб» — центр цифрового образования детей на базе Краевого центра
+           образования в Хабаровске. Здесь можно попробовать программирование,
+           робототехнику, дизайн и 3D, а потом выбрать то, что реально зашло.</p>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__text">
+          <p><strong>История короткая.</strong> Центр создали в сентябре 2020 года
+             в рамках федерального проекта «Цифровая образовательная среда» национального
+             проекта «Образование», при поддержке Министерства просвещения РФ.
+             Учредитель организации — Хабаровский край (Министерство образования и науки
+             Хабаровского края). «IT-куб» — федеральная сеть, хабаровский работает
+             на базе КГАНОУ «Краевой центр образования».</p>
+          <p><strong>Запись открыта.</strong> В 2026–2027 учебном году центр планирует
+             обучить 400 детей на бесплатной основе. Одно направление на ребёнка в год,
+             при большом потоке заявок бывает конкурсный отбор.</p>
+          <p><strong>Как проходит.</strong> Группы небольшие, теории по минимуму:
+             делаем, тестируем, ломаем, чиним. Со стороны сидеть не получится,
+             руками всё своё. Есть направления и для тех, кто ни разу не писал код.</p>
+          <div class="tags">
+            <span class="tag">Основы алгоритмики и логики</span>
+            <span class="tag">Программирование роботов</span>
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">C#</span>
+            <span class="tag">Web-разработка</span>
+            <span class="tag">Графический дизайн</span>
+            <span class="tag">Векторная графика</span>
+            <span class="tag">Анимация</span>
+            <span class="tag">3D-моделирование</span>
+            <span class="tag">Аддитивные технологии</span>
+            <span class="tag">VR/AR-разработка</span>
+            <span class="tag">Системное администрирование</span>
+            <span class="tag">Технический английский</span>
+          </div>
+        </div>
+
+        <div class="about__side">
+          <div class="side-card">
+            <span class="side-card__num">2020</span>
+            <p>год — центр «IT-куб» создан на базе Краевого центра образования, сентябрь 2020</p>
+          </div>
+          <div class="side-card side-card--accent">
+            <span class="side-card__num">14</span>
+            <p>направлений на выбор — от алгоритмики и роботов до VR и 3D-печати</p>
+          </div>
+          <p class="hand-note">опыт не нужен — приходи с нуля, так делают большинство</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПРЕИМУЩЕСТВА ============ -->
+  <section class="section section--gray" id="benefits">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Коротко о главном</span>
+        <h2>Преимущества</h2>
+      </div>
+      <div class="cards cards--4">
+        <article class="card reveal">
+          <span class="card__icon icon--blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3 1.2-6.5L2.5 8.9 9.1 8z"/></svg>
+          </span>
+          <h3>Бесплатно</h3>
+          <p>Обучение бесплатное: в 2026–2027 году запланировано 400 мест. Центр: ул. Морозова П.Л., 92Б, Пн–Сб 8:00–17:00.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon icon--sky">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2 2-2 2M12 13h5"/></svg>
+          </span>
+          <h3>Направления на выбор</h3>
+          <p>14 направлений: Python, Java, C#, роботы, web, дизайн, 3D, VR/AR. Не понравилось одно — пробуешь другое.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon icon--blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 01-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 015.4-5.4l-2.5 2.5"/><path d="M15 8l3-3 3 3-3 3z"/></svg>
+          </span>
+          <h3>Руками, а не по методичке</h3>
+          <p>Собираем, пишем код, гоняем модели. Сухой теории почти нет, результат видно уже в первый день.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon icon--sky">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M6 4h12v5a6 6 0 01-12 0z"/><path d="M18 5h3v2a3 3 0 01-3 3M6 5H3v2a3 3 0 003 3"/></svg>
+          </span>
+          <h3>Хакатоны и конкурсы</h3>
+          <p>Региональный хакатон «Ты в профессии ИТ», кейс-турниры, олимпиады. Дипломы, призы и сертификаты участника.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПОДБОР МЕРОПРИЯТИЯ ============ -->
+  <section class="section" id="quiz">
+    <div class="container container--narrow">
+      <div class="section__head">
+        <span class="eyebrow">На всякий случай</span>
+        <h2>Не знаешь, что выбрать? Ответь на 3 вопроса</h2>
+        <p>Ничего никуда не отправляется, это просто подбор. В конце покажем мероприятие
+           под твои ответы и кнопку «Записаться».</p>
+      </div>
+
+      <div class="quiz" id="quiz-box">
+        <div class="quiz__progress" aria-hidden="true">
+          <span class="quiz__bar" id="quiz-bar"></span>
+        </div>
+        <p class="quiz__step" id="quiz-step">Вопрос 1 из 3</p>
+
+        <div id="quiz-body"></div>
+
+        <div class="quiz__result" id="quiz-result" hidden>
+          <span class="quiz__badge">Тебе подходит</span>
+          <h3 id="quiz-title"></h3>
+          <p id="quiz-desc"></p>
+          <div class="quiz__actions">
+            <button type="button" class="btn btn--primary" id="quiz-signup">Записаться</button>
+            <button type="button" class="btn btn--outline" id="quiz-again">Пройти заново</button>
+          </div>
+        </div>
+
+        <button type="button" class="link-btn quiz__skip" id="quiz-skip">Не хочу тест, сразу к мероприятиям</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ МЕРОПРИЯТИЯ ============ -->
+  <section class="section" id="events">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Что скоро</span>
+        <h2>Ближайшие мероприятия</h2>
+        <p>Всё, что проходит в Хабаровске и онлайн. Фильтруй по возрасту, направлению
+           и дате. Жмёшь «Записаться» — форма уже с выбранным мероприятием.</p>
+      </div>
+
+      <form class="filters" id="filters" aria-label="Фильтр мероприятий">
+        <div class="filter">
+          <label for="f-age">Возраст</label>
+          <select id="f-age" name="age">
+            <option value="">Любой возраст</option>
+            <option value="7-9">7–9 лет</option>
+            <option value="10-12">10–12 лет</option>
+            <option value="13-15">13–15 лет</option>
+            <option value="16-17">16–17 лет</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="f-dir">Направление</label>
+          <select id="f-dir" name="dir">
+            <option value="">Все направления</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="f-date">Дата проведения</label>
+          <select id="f-date" name="date">
+            <option value="asc">Сначала ближайшие</option>
+            <option value="desc">Сначала поздние</option>
+            <option value="month">Только этот месяц</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn--outline btn--sm" id="reset-filters">Сбросить</button>
+      </form>
+
+      <div class="events__meta"><span id="events-count">0 мероприятий</span></div>
+      <div class="cards cards--3" id="events-list"></div>
+      <p class="events__empty" id="events-empty" hidden>
+        Ничего не нашлось. Попробуй сбросить фильтры.
+        <button type="button" class="link-btn" id="empty-reset">Сбросить фильтры</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ ХАКАТОН: КАК УЧАСТВОВАТЬ ============ -->
+  <section class="section section--hack" id="hack">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Региональный хакатон · 4–5 декабря 2026</span>
+        <h2>Как участвовать в хакатоне</h2>
+        <p>Кейс «Ты в профессии ИТ» для 6–8 и 9–11 классов. Команда — 3 человека,
+           участие бесплатное, всё по положению хакатона. Вот как это выглядит по шагам.</p>
+      </div>
+
+      <div class="cards cards--3 hack-roles">
+        <div class="card reveal">
+          <span class="card__icon" style="background:linear-gradient(135deg,#E0F7FF 0%,#C7EEFF 100%);color:#0369a1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="4" width="14" height="17" rx="2.5"></rect>
+              <path d="M9 4.5h6V7H9z"></path>
+              <path d="M9 12l1.8 1.8L14 10.5"></path>
+              <path d="M9 16.5h6"></path>
+            </svg>
+          </span>
+          <h3>Менеджер</h3>
+          <p>Концепция продукта, распределение задач и эффективность процессов,
+             командная работа и мотивация команды.</p>
+        </div>
+        <div class="card reveal">
+          <span class="card__icon" style="background:linear-gradient(135deg,#EAF1FF 0%,#D3E4FF 100%);color:#1A56DB">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15.5 4.5l4 4L9 19l-4.5.5L5 15z"></path>
+              <path d="M13.5 6.5l4 4"></path>
+              <path d="M4.5 21.5h6"></path>
+            </svg>
+          </span>
+          <h3>Дизайнер</h3>
+          <p>Визуальная концепция и единый стиль, дизайн презентационных
+             материалов, удобство использования (UI/UX).</p>
+        </div>
+        <div class="card reveal">
+          <span class="card__icon" style="background:linear-gradient(135deg,#E8ECFF 0%,#D6E1FF 100%);color:#4338CA">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8.5 8L4.5 12l4 4"></path>
+              <path d="M15.5 8l4 4-4 4"></path>
+              <path d="M13 5l-2 14"></path>
+            </svg>
+          </span>
+          <h3>Разработчик</h3>
+          <p>Техническая часть продукта: функциональность, технологичность
+             и работоспособность прототипа.</p>
+        </div>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline__item reveal">
+          <span class="timeline__date">до 2 декабря, 23:59</span>
+          <h3>Подай заявку</h3>
+          <p>Заявка от каждого участника — до 2 декабря 2026 года в 23:59
+             по хабаровскому времени. Место в команде: менеджер, дизайнер или разработчик.</p>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__date">4–5 декабря</span>
+          <h3>Получи кейс и работай</h3>
+          <p>Команде выдаётся один кейс — выбор зависит от возрастной категории.
+             За два дня нужно довести идею до рабочего прототипа.</p>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__date">во время работы</span>
+          <h3>Контрольные точки</h3>
+          <p>Команды показывают промежуточные результаты и получают обратную связь.
+             За каждой закреплён трекер — человек, который помогает проходить этапы.</p>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__date">5 декабря</span>
+          <h3>Защита и итоги</h3>
+          <p>Выступление до 5 минут: презентация — 3 минуты, демонстрация
+             прототипа — 2 минуты. Итоги подводят 5 декабря: дипломы, призы
+             и сертификаты участникам.</p>
+        </li>
+      </ol>
+
+      <div class="hack-crit">
+        <h3 class="hack-crit__title">Как оценивают: три номинации по 0–10 баллов</h3>
+        <div class="cards cards--3">
+          <div class="crit reveal">
+            <span class="crit__tag">Лучший менеджер</span>
+            <ul>
+              <li>концепция продукта (бизнес-модель)</li>
+              <li>распределение задач и процессы</li>
+              <li>командная работа и активность</li>
+            </ul>
+          </div>
+          <div class="crit reveal">
+            <span class="crit__tag">Лучший дизайнер</span>
+            <ul>
+              <li>визуальная концепция и брендинг</li>
+              <li>дизайн презентационных материалов</li>
+              <li>удобство использования (UI/UX)</li>
+            </ul>
+          </div>
+          <div class="crit reveal">
+            <span class="crit__tag">Лучший разработчик</span>
+            <ul>
+              <li>технологичность и инструменты</li>
+              <li>функциональность решения</li>
+              <li>работоспособность прототипа</li>
+            </ul>
+          </div>
+        </div>
+        <p class="hack-crit__note">Общие для всех критерии: оригинальность идеи, полнота раскрытия темы,
+           качество выступления, готовность прототипа, ценность проекта.
+           Команды привозят своё оборудование (ноутбуки, планшеты).</p>
+      </div>
+
+      <div class="hack-cta">
+        <div>
+          <h3>Успей подать заявку</h3>
+          <p>Приём заявок закрывается 2 декабря в 23:59 — дальше только болеть за команду.</p>
+        </div>
+        <a href="#register" class="btn btn--primary btn--lg" data-signup="hack-tpit">Записаться на хакатон</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ КАК ЗАПИСАТЬСЯ ============ -->
+  <section class="section section--gray" id="how">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Всего 3 шага</span>
+        <h2>Как записаться</h2>
+        <p>Звонить и приносить бумажные анкеты не нужно, всё онлайн.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__num">1</span>
+          <h3>Выбери мероприятие</h3>
+          <p>Фильтры по возрасту, направлению и дате — или пройди тест выше, он подскажет.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">2</span>
+          <h3>Заполни короткую форму</h3>
+          <p>ФИО, возраст, телефон родителя, почта и галочка про согласие на обработку данных.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">3</span>
+          <h3>Жди подтверждение</h3>
+          <p>После отправки придёт сообщение «Заявка отправлена». Мы позвоним и подтвердим запись.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ ФОРМА РЕГИСТРАЦИИ ============ -->
+  <section class="section" id="register">
+    <div class="container register__grid">
+      <div class="register__info">
+        <span class="eyebrow">Анкета</span>
+        <h2>Записаться на мероприятие</h2>
+        <p>Пара минут, можно с телефона. Поля со звёздочкой обязательны — без них заявка не уйдёт.</p>
+        <ul class="register__list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Участие бесплатное, нужен телефон родителя
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Передумал — просто позвони, отменят или перенесут
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Данные нужны только чтобы позвонить и записать
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <div class="form-card__head">
+          <span class="form-card__badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"></path>
+              <path d="M8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2"></path>
+              <path d="M8.5 12h7M8.5 16h4"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>Анкета участника</strong>
+            <small>6 полей · 1 минута · всё обязательно</small>
+          </div>
+        </div>
+        <form id="reg-form" novalidate>
+          <div class="field">
+            <label for="fio">ФИО участника <span>*</span></label>
+            <input type="text" id="fio" name="fio" placeholder="Иванова Мария Сергеевна" autocomplete="name" required aria-required="true">
+            <small class="error" data-for="fio"></small>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="age">Возраст <span>*</span></label>
+              <input type="number" id="age" name="age" min="7" max="17" placeholder="13" inputmode="numeric" required aria-required="true">
+              <small class="error" data-for="age"></small>
+            </div>
+            <div class="field">
+              <label for="phone">Контактный телефон родителя <span>*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+7 (900) 123-45-67" autocomplete="tel" inputmode="tel" required aria-required="true">
+              <small class="error" data-for="phone"></small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Электронная почта <span>*</span></label>
+            <input type="email" id="email" name="email" placeholder="parent@mail.ru" autocomplete="email" inputmode="email" required aria-required="true">
+            <small class="error" data-for="email"></small>
+          </div>
+
+          <div class="field">
+            <label for="event">Выбранное мероприятие <span>*</span></label>
+            <select id="event" name="event" required aria-required="true">
+              <option value="">— выберите мероприятие —</option>
+            </select>
+            <small class="error" data-for="event"></small>
+          </div>
+
+          <div class="field field--check">
+            <label class="check">
+              <input type="checkbox" id="agree" name="agree" required aria-required="true">
+              <span class="check__box" aria-hidden="true"></span>
+              <span>Согласен(на) на <a href="#policy" id="policy-link">обработку персональных данных</a> <span class="req">*</span></span>
+            </label>
+            <small class="error" data-for="agree"></small>
+          </div>
+
+          <p class="form-alert" id="form-alert" hidden role="alert">Что-то не заполнено. Янтарной подсвечены поля, которые надо дописать.</p>
+
+          <small class="draft-note">· Черновик сохраняется на вашем устройстве — можно закрыть
+             страницу и вернуться позже, ничего не потеряется.</small>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--block" id="submit-btn">
+            <span class="btn__label">Отправить заявку</span>
+            <span class="btn__spinner" hidden aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div class="form-success" id="form-success" hidden role="status">
+          <span class="form-success__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <h3>Готово!</h3>
+          <p>Заявка отправлена. Мы свяжемся с вами для подтверждения записи.</p>
+          <button type="button" class="btn btn--outline" id="form-again">Заполнить ещё одну</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section--gray" id="faq">
+    <div class="container container--narrow">
+      <div class="section__head">
+        <span class="eyebrow">Спросили уже</span>
+        <h2>Вопросы и ответы</h2>
+      </div>
+
+      <div class="faq">
+        <details class="faq__item">
+          <summary>Участие бесплатное или платное?</summary>
+          <div class="faq__body"><p>Бесплатное. На 2026–2027 учебный год запланировано 400 мест на бесплатной основе. Один ребёнок может заниматься по одному направлению, при большом количестве заявок возможен конкурсный отбор.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Какие документы нужны для записи?</summary>
+          <div class="faq__body"><p>Для записи — только эта форма. Для зачисления потом подаёшь документы лично в Краевой центр образования (ул. Морозова П.Л., 92Б, здание старшей школы, холл 1 этажа): заявление, договор, согласия и копии — паспорт родителя, свидетельство о рождении, СНИЛС и сертификат ПФДО. Бланки выдаются на месте. Список — на <a href="https://itcube.kco27.ru/?page_id=5119" target="_blank" rel="noopener">странице записи</a>.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Можно ли участвовать без опыта в программировании?</summary>
+          <div class="faq__body"><p>Можно. Большинство приходит вообще без опыта, с нуля разбираем основы, рядом педагог. Есть направления с 8 лет — например, «Основы алгоритмики и логики».</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Как отменить или изменить запись?</summary>
+          <div class="faq__body"><p>Позвони <a href="tel:+74212473627">+7 (4212) 47-36-27</a> или напиши на <a href="mailto:it-cube.KCO@yandex.ru">it-cube.KCO@yandex.ru</a>, назови ФИО и название мероприятия. Перенесут на удобную дату или снимут запись.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Куда обращаться, если возникли вопросы?</summary>
+          <div class="faq__body"><p>Телефон <a href="tel:+74212473627">+7 (4212) 47-36-27</a> или <a href="tel:+79241002644">+7 (924) 100-26-44</a>, почта <a href="mailto:it-cube.KCO@yandex.ru">it-cube.KCO@yandex.ru</a>, либо <a href="https://t.me/it_cube_khv" target="_blank" rel="noopener">Телеграм-канал</a> и <a href="https://vk.com/it_cube_kco" target="_blank" rel="noopener">ВКонтакте</a>. Центр работает Пн–Сб с 8:00 до 17:00, воскресенье — выходной.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ НОВОСТИ И ОБНОВЛЕНИЯ ============ -->
+  <section class="section" id="news">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Что нового</span>
+        <h2>Новости и обновления</h2>
+        <p>Короткие даты, чтобы не искать в чатах. Обновляем, когда появляется
+           что-то важное: дедлайны, приём заявок, изменения на сайте.</p>
+      </div>
+
+      <div class="news">
+        <article class="news__item reveal">
+          <span class="news__date">1 декабря 2026</span>
+          <span class="news__tag news__tag--hot">дедлайн</span>
+          <h3>Заявки на хакатон «Ты в профессии ИТ» — до 2 декабря</h3>
+          <p>Приём заявок закрывается 2 декабря в 23:59 по хабаровскому времени.
+             Соревнуются команды из трёх человек в двух категориях: 6–8 и 9–11 классы.
+             Успеть подать заявку → <a href="#register">форма ниже</a>.</p>
+        </article>
+
+        <article class="news__item reveal">
+          <span class="news__date">23 ноября 2026</span>
+          <span class="news__tag">событие</span>
+          <h3>Стартовал кейс-турнир «Гениальное решение»</h3>
+          <p>Приём работ — до 6 декабря, защита 12 декабря очно или онлайн.
+             Три возрастные группы, свой кейс каждой: от эскиза до 3D-модели
+             и действующего прототипа.</p>
+        </article>
+
+        <article class="news__item reveal">
+          <span class="news__date">2026/2027</span>
+          <span class="news__tag">запись</span>
+          <h3>Открыт приём на учебный год: 400 бесплатных мест</h3>
+          <p>Одно направление на ребёнка в год, при большом потоке — конкурсный отбор.
+             14 направлений: от алгоритмики с 8 лет до VR/AR и системного администрирования.</p>
+        </article>
+
+        <article class="news__item reveal">
+          <span class="news__date">обновление</span>
+          <span class="news__tag news__tag--upd">сайт</span>
+          <h3>Обновили данные и добавили подбор мероприятий</h3>
+          <p>Контакты, адрес и направления теперь точно совпадают с официальным сайтом
+             <a href="https://itcube.kco27.ru/" target="_blank" rel="noopener">itcube.kco27.ru</a>.
+             Добавили фильтры по возрасту и направлению, мини-тест и отметку
+             «приём заявок идёт» на афише.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ КОНТАКТЫ ============ -->
+  <section class="section" id="contacts">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Где нас найти</span>
+        <h2>Контакты</h2>
+        <p>Один адрес в Хабаровске, телефон и почта. Пишем и звоним в рабочее время:
+           Пн–Сб с 8:00 до 17:00, воскресенье — выходной.</p>
+      </div>
+
+      <div class="contacts__grid">
+        <div class="contact-card">
+          <span class="contact-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          </span>
+          <h3>Адрес центра</h3>
+          <p>
+            <strong>г. Хабаровск, ул. Морозова Павла Леонтьевича, 92Б</strong><br>
+            Краевой центр образования, 4-й этаж, кабинеты 431–432<br>
+            Пн–Сб: 8:00–17:00 · Вс: выходной
+          </p>
+          <p style="margin-top:10px">
+            <strong>Центр «IT-куб» создан</strong> в сентябре 2020 года
+            на базе КГАНОУ «Краевой центр образования»
+          </p>
+          <a class="btn btn--primary btn--sm" style="margin-top:14px"
+             href="https://yandex.ru/maps/?text=%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9C%D0%BE%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D0%B0%20%D0%9F%D0%B0%D0%B2%D0%BB%D0%B0%20%D0%9B%D0%B5%D0%BE%D0%BD%D1%82%D1%8C%D0%B5%D0%B2%D0%B8%D1%87%D0%B0%2C%2092%D0%91"
+             target="_blank" rel="noopener">Показать на карте</a>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
+          </span>
+          <h3>Телефон</h3>
+          <p><a href="tel:+74212473627">+7 (4212) 47-36-27</a><br>
+             <a href="tel:+79241002644">+7 (924) 100-26-44</a><br>Пн–Сб: 8:00–17:00</p>
+          <a class="btn btn--primary btn--sm" href="tel:+74212473627">Позвонить</a>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </span>
+          <h3>Электронная почта</h3>
+          <p><a href="mailto:it-cube.KCO@yandex.ru">it-cube.KCO@yandex.ru</a><br>
+             Руководитель центра: Киценко Вера Олеговна<br>Отвечаем в рабочее время</p>
+          <a class="btn btn--primary btn--sm" href="mailto:it-cube.KCO@yandex.ru?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BE%20%D0%BC%D0%B5%D1%80%D0%BE%D0%BF%D1%80%D0%B8%D1%8F%D1%82%D0%B8%D0%B8">Написать на почту</a>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2H7a3 3 0 00-3 3v14a3 3 0 003 3h10a3 3 0 003-3V5a3 3 0 00-3-3z"/><path d="M12 6.5v6M9.5 9.5h5"/></svg>
+          </span>
+          <h3>Соцсети и мессенджеры</h3>
+          <div class="socials">
+            <a class="social" href="https://t.me/it_cube_khv" target="_blank" rel="noopener">Telegram</a>
+            <a class="social" href="https://vk.com/it_cube_kco" target="_blank" rel="noopener">ВКонтакте</a>
+            <a class="social" href="https://itcube.kco27.ru/" target="_blank" rel="noopener">Официальный сайт</a>
+            <a class="social" href="https://itcube.kco27.ru/?page_id=5070" target="_blank" rel="noopener">Расписание</a>
+            <a class="social" href="https://minobr.khabkrai.ru" target="_blank" rel="noopener">Минобрнауки Хабаровского края</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <h3>Осталось выбрать дату</h3>
+          <p>Смотри список сверху, жми «Записаться» — две минуты и ты в списке участников.</p>
+        </div>
+        <a href="#register" class="btn btn--light btn--lg">Записаться</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ ПОДВАЛ ============ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="#top" class="logo logo--light">
+        <span class="logo__mark logo__mark--plaque" aria-hidden="true">
+          <img src="assets/itcube-logo-big.png" alt="" width="44" height="46">
+        </span>
+        <span class="logo__text"><strong>ЦЦОД «IT-куб»</strong><small>г. Хабаровск · ул. Морозова, 92Б</small></span>
+      </a>
+      <p>Сайт-одностраничник для хакатона «Ты в профессии ИТ» (6–8 классы).
+         Рассказывает про мероприятия центра «IT-куб» в Хабаровске
+         и помогает записаться на них онлайн.</p>
+    </div>
+
+    <nav class="footer__nav" aria-label="Навигация в подвале">
+      <h4>Разделы</h4>
+      <a href="#about">О нас</a>
+      <a href="#events">Мероприятия</a>
+      <a href="#news">Новости</a>
+      <a href="#how">Как записаться</a>
+      <a href="#faq">Вопросы и ответы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="footer__contacts">
+      <h4>Связаться</h4>
+      <a href="tel:+74212473627">+7 (4212) 47-36-27</a>
+      <a href="mailto:it-cube.KCO@yandex.ru">it-cube.KCO@yandex.ru</a>
+      <span>г. Хабаровск, ул. Морозова П.Л., 92Б</span>
+      <span>Пн–Сб: 8:00–17:00 · Вс — выходной</span>
+      <a href="#register" class="btn btn--light btn--sm">Записаться</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <span>© 2026 ЦЦОД «IT-куб» КГАНОУ «Краевой центр образования», г. Хабаровск</span>
+      <a href="#policy" id="policy-link-2">Политика обработки персональных данных</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ МОДАЛЬНОЕ ОКНО: ПОЛИТИКА ============ -->
+<div class="modal" id="policy" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="policy-title">
+    <button class="modal__close" data-close aria-label="Закрыть">×</button>
+    <h3 id="policy-title">Политика обработки персональных данных</h3>
+    <div class="modal__body">
+      <p>Отправляя форму на этом сайте, вы соглашаетесь на обработку персональных данных: ФИО участника, возраста, контактного телефона и электронной почты.</p>
+      <p><strong>Цель обработки:</strong> организация участия в мероприятиях центра цифрового образования детей «IT-куб» КГАНОУ «Краевой центр образования» — отправка подтверждения записи, информирование о расписании и изменении мероприятия.</p>
+      <p><strong>Срок хранения:</strong> до завершения мероприятия и 6 месяцев после него. Данные не передаются третьим лицам, кроме случаев, предусмотренных законом.</p>
+      <p>Отозвать согласие можно в любой момент: напишите на <a href="mailto:it-cube.KCO@yandex.ru">it-cube.KCO@yandex.ru</a> или позвоните <a href="tel:+74212473627">+7 (4212) 47-36-27</a>.</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

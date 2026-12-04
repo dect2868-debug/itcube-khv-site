@@ -1,0 +1,14 @@
+# временные файлы сборки и проверки
+_check/
+_shots/
+_shot.html
+_validate.py
+_patch*.py
+
+# крупные исходные материалы (не часть проекта)
+materials.rar
+materials_extracted/
+pdf_text.txt
+
+# служебные файлы Office
+~$*.pptx
