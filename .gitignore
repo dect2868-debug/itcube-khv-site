@@ -9,6 +9,7 @@ _patch*.py
 materials.rar
 materials_extracted/
 pdf_text.txt
+case.txt
 
 # служебные файлы Office
 ~$*.pptx
