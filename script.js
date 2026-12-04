@@ -421,6 +421,121 @@
   });
 
   /* -----------------------------------------------------
+     6.2. ФОРМА СООБЩЕНИЯ НА ПОЧТУ (блок «Контакты»)
+     Письмо уходит на адрес, указанный в контактах сайта.
+     Если заполнен FORM_ENDPOINT — отправляем POST на него,
+     иначе открываем почтовый клиент с уже готовым письмом.
+     ----------------------------------------------------- */
+  var MAIL_TO = 'it-cube.KCO@yandex.ru';
+  var mailForm = $('#mail-form');
+  var mailAlert = $('#mail-alert');
+  var mailSuccess = $('#mail-success');
+  var mailBtn = $('#mail-btn');
+  var mailSpinner = $('.btn__spinner', mailBtn);
+  var mailLabel = $('.btn__label', mailBtn);
+  var mailName = $('#mail-name'), mailEmail = $('#mail-email'), mailText = $('#mail-text');
+  var mailFields = [mailName, mailEmail, mailText];
+
+  function mailValidate() {
+    var ok = true;
+    mailFields.forEach(clearError);
+
+    if (mailName.value.trim().length < 2) {
+      setError(mailName, 'Напиши, как к тебе обращаться'); ok = false;
+    }
+
+    if (!mailEmail.value.trim()) {
+      setError(mailEmail, 'Почта для ответа обязательна'); ok = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[a-zA-Zа-яА-Я]{2,}$/.test(mailEmail.value.trim())) {
+      setError(mailEmail, 'Проверь адрес, например you@mail.ru'); ok = false;
+    }
+
+    var txt = mailText.value.trim();
+    if (!txt) { setError(mailText, 'Текст сообщения обязателен'); ok = false; }
+    else if (txt.length < 10) { setError(mailText, 'Сообщение слишком короткое — напиши пару предложений'); ok = false; }
+
+    mailAlert.hidden = ok;
+    return ok;
+  }
+
+  mailFields.forEach(function (f) {
+    f.addEventListener('input', function () { clearError(f); });
+  });
+
+  mailForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!mailValidate()) {
+      var bad = mailForm.querySelector('.is-invalid');
+      if (bad) bad.focus({ preventScroll: false });
+      return;
+    }
+
+    mailBtn.disabled = true;
+    mailSpinner.hidden = false;
+    mailLabel.textContent = 'Отправляем…';
+
+    var subject = 'Сообщение с сайта IT-куб — ' + mailName.value.trim();
+    var body = [
+      'Имя: ' + mailName.value.trim(),
+      'Почта для ответа: ' + mailEmail.value.trim(),
+      '',
+      mailText.value.trim(),
+      '',
+      '---',
+      'Отправлено с формы сайта ЦЦОД «IT-куб» (Хабаровск)'
+    ].join('\r\n');
+
+    var request;
+
+    if (FORM_ENDPOINT) {
+      var data = new FormData(mailForm);
+      data.append('_subject', subject);
+      data.append('_replyto', mailEmail.value.trim());
+      request = fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      }).then(function (r) {
+        if (!r.ok) throw new Error('Ошибка отправки');
+      });
+    } else {
+      // адресата не трогаем: открываем почтовый клиент с готовым письмом
+      request = new Promise(function (res) {
+        window.location.href = 'mailto:' + MAIL_TO +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(body);
+        setTimeout(res, 600);
+      });
+    }
+
+    request.then(function () {
+      $('#mail-success-text').textContent = FORM_ENDPOINT
+        ? 'Сообщение отправлено на ' + MAIL_TO + '. Мы ответим в рабочее время: Пн–Сб с 8:00 до 17:00.'
+        : 'Письмо подготовлено на ' + MAIL_TO + ' — открылась твоя почта, осталось нажать «Отправить».';
+      mailForm.hidden = true;
+      mailSuccess.hidden = false;
+      mailSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }).catch(function () {
+      mailAlert.hidden = false;
+      mailAlert.textContent = 'Не удалось отправить сообщение. Позвоните нам: +7 (4212) 47-36-27 или напишите на ' + MAIL_TO;
+    }).finally(function () {
+      mailBtn.disabled = false;
+      mailSpinner.hidden = true;
+      mailLabel.textContent = 'Отправить сообщение';
+    });
+  });
+
+  $('#mail-again').addEventListener('click', function () {
+    mailForm.reset();
+    mailFields.forEach(clearError);
+    mailForm.hidden = false;
+    mailSuccess.hidden = true;
+    mailAlert.hidden = true;
+    mailAlert.textContent = 'Что-то не заполнено. Янтарной подсвечены поля, которые надо дописать.';
+    setTimeout(function () { mailName.focus({ preventScroll: true }); }, 350);
+  });
+
+  /* -----------------------------------------------------
      6.1. ЧЕРНОВИК ЗАЯВКИ
      Если родитель заполнил половину и ушёл — вернувшись,
      всё останется на месте: значения лежат в localStorage

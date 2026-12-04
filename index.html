@@ -662,6 +662,83 @@
         </div>
       </div>
 
+      <!-- ---- форма сообщения на почту ---- -->
+      <div class="mail-block">
+        <div class="mail-block__info">
+          <span class="eyebrow">Написать нам</span>
+          <h3>Есть вопрос? Отправь письмо с сайта</h3>
+          <p>Заполни три поля — письмо уйдёт на наш адрес
+             <a href="mailto:it-cube.KCO@yandex.ru">it-cube.KCO@yandex.ru</a>,
+             который указан в контактах выше. Без почтового ящика на телефоне
+             не нужно, всё делаешь прямо здесь.</p>
+          <ul class="register__list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Поля обязательные: имя, почта для ответа и текст
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Отвечаем в рабочее время: Пн–Сб с 8:00 до 17:00
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Срочно быстрее — телефон +7 (4212) 47-36-27
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <div class="form-card__head">
+            <span class="form-card__badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="M3 7l9 6 9-6"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Сообщение в центр</strong>
+              <small>3 поля · письмо на it-cube.KCO@yandex.ru</small>
+            </div>
+          </div>
+
+          <form id="mail-form" class="mail-form" novalidate>
+            <div class="field">
+              <label for="mail-name">Ваше имя <span>*</span></label>
+              <input type="text" id="mail-name" name="name" placeholder="Как к вам обращаться" autocomplete="name" required aria-required="true">
+              <small class="error" data-for="mail-name"></small>
+            </div>
+
+            <div class="field">
+              <label for="mail-email">Почта для ответа <span>*</span></label>
+              <input type="email" id="mail-email" name="email" placeholder="you@mail.ru" autocomplete="email" inputmode="email" required aria-required="true">
+              <small class="error" data-for="mail-email"></small>
+            </div>
+
+            <div class="field">
+              <label for="mail-text">Текст сообщения <span>*</span></label>
+              <textarea id="mail-text" name="message" rows="4" placeholder="Например: подскажите, осталось ли место на робототехнику" required aria-required="true"></textarea>
+              <small class="error" data-for="mail-text"></small>
+            </div>
+
+            <p class="form-alert" id="mail-alert" hidden role="alert">Что-то не заполнено. Янтарной подсвечены поля, которые надо дописать.</p>
+
+            <button type="submit" class="btn btn--primary btn--lg btn--block" id="mail-btn">
+              <span class="btn__label">Отправить сообщение</span>
+              <span class="btn__spinner" hidden aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="form-success" id="mail-success" hidden role="status">
+            <span class="form-success__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <h3>Готово!</h3>
+            <p id="mail-success-text">Сообщение отправлено на it-cube.KCO@yandex.ru. Мы ответим в рабочее время: Пн–Сб с 8:00 до 17:00.</p>
+            <a class="btn btn--outline" id="mail-again" href="#contacts">Написать ещё одно</a>
+          </div>
+        </div>
+      </div>
+
       <div class="cta-banner">
         <div>
           <h3>Осталось выбрать дату</h3>
